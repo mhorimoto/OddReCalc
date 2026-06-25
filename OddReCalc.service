@@ -1,0 +1,20 @@
+[Unit]
+Description=UECS CCM Accumulator Gateway Service
+# ネットワークが完全に立ち上がってから起動させる
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# システム標準のPython3を絶対パスで指定
+ExecStart=/usr/local/bin/OddReCalc
+WorkingDirectory=/opt/uecs
+
+# エラー終了時などは常に自動再起動（10秒間隔）
+Restart=always
+RestartSec=10
+
+# 標準出力・標準エラー出力をシステムログ（journald）に送るための設定
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
